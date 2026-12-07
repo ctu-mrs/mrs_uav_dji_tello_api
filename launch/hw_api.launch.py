@@ -140,6 +140,7 @@ def generate_launch_description():
                   ("~/armed_in", "tellopy_wrapper/armed"),
                   ("~/height_in", "tellopy_wrapper/height"),
                   ("~/imu_in", "tellopy_wrapper/imu"),
+                  ("~/errors", "errors"),
                 ],
             )
 
