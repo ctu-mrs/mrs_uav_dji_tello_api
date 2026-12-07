@@ -52,8 +52,18 @@ add_library(MrsUavHwDjiTelloApi_Api SHARED
   src/api.cpp
   )
 
-ament_target_dependencies(MrsUavHwDjiTelloApi_Api
-  ${DEPENDENCIES}
+target_link_libraries(MrsUavHwDjiTelloApi_Api
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${geometry_msgs_TARGETS}
+  ${mavros_msgs_TARGETS}
+  mrs_lib::mrs_lib
+  ${mrs_msgs_TARGETS}
+  mrs_uav_hw_api::mrs_uav_hw_api
+  ${nav_msgs_TARGETS}
+  pluginlib::pluginlib
+  ${sensor_msgs_TARGETS}
+  ${std_msgs_TARGETS}
 )
 
 target_compile_definitions(MrsUavHwDjiTelloApi_Api PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
