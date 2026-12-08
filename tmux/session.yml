@@ -3,18 +3,18 @@ root: ./
 name: simulation
 socket_name: mrs
 attach: false
-tmux_options: -f /etc/ctu-mrs/tmux.conf
+tmux_options: -f <%= `ros2 pkg prefix --share mrs_uav_core`.strip %>/config/tmux.conf
 # you can modify these
 startup_window: status
 pre_window: export UAV_NAME=uav1;
             export PLATFORM_CONFIG=`ros2 pkg prefix mrs_uav_dji_tello_api`/share/mrs_uav_dji_tello_api/config/mrs_uav_system/platform_config.yaml;
             export USE_SIM_TIME="false";
-            export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+            export RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_zenoh_cpp}
 windows:
   - router:
       layout: tiled
       panes:
-        - ros2 run rmw_zenoh_cpp rmw_zenohd
+        - if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
   - hw_api:
       layout: tiled
       panes:
